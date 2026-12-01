@@ -1,0 +1,8 @@
+// Extra build logic kept out of the GTNH-managed build.gradle.kts so buildscript updates are simple.
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
