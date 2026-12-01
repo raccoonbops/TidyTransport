@@ -34,5 +34,18 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    //runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.7.69-GTNH:dev")
+    // Versions pinned to GTNH 2.9.0
+
+    // UI framework for all TidyTransport screens (terminal, filters, link tool)
+    implementation("com.github.GTNewHorizons:ModularUI2:2.3.94-1.7.10:dev")
+    // Shared GTNH utilities; also required by ModularUI2
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.54:dev")
+
+    // NEI in dev runs only, so items can be spawned while testing. Not a dependency of the mod.
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev")
+
+    // Unit tests for the Java core engine
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
